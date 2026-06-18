@@ -24,10 +24,11 @@ export function handleValidAscii(ch: string)
         curLineBuffer = te_buffer[te_curLine];
 
         if (te_cursorIndex[1] < curLineBuffer!.length) { // insert char
+            te_buffer[te_curLine]!.splice(te_cursorIndex[1], 0, ch);
         } else {
             te_buffer[te_curLine]!.push(ch);
-            te_cursorIndex[1] += 1;
         }
+        te_cursorIndex[1] += 1;
         drawBg();
         renderBuffer();
         renderCursor();
@@ -77,3 +78,12 @@ export function renderCursor()
     ];
     drawCursor(points);
 }
+
+// TODO: mutlti line
+// TODO: status bar
+// TODO: line number(absolute and relative)
+// TODO: save and load file
+// TODO: file explorer
+// TODO: vim mode and some shortcut
+// TODO: configurable
+// TODO: and so on...
