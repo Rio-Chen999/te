@@ -2,7 +2,7 @@ import { canvas, reAssignGlobal } from "./init.ts";
 import { DPR } from './constant.ts';
 import { redraw, drawBg } from './draw.ts';
 import { getCellIndex } from './grid.ts';
-import { cursorMove, renderCursor, handleBackspace, handleValidAscii, renderBuffer } from './logic.ts';
+import { cursorMove, renderCursor, handleBackspace, handleValidAscii, renderBuffer, handleEnter } from './logic.ts';
 
 const events = 
 {
@@ -44,6 +44,9 @@ function handleKeyDown(e: KeyboardEvent)
     const { key } = e;
     let am: [number, number] = [0, 0];
     switch (key) {
+        case 'Enter':
+            handleEnter();
+            break;
         case 'Backspace':
             handleBackspace();
             break;

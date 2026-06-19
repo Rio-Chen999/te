@@ -21,7 +21,7 @@ const w = 1 / 18;
 const h = 1 / 7;
 const cw = 2 / te_col;
 const ch = 2 / te_row
-export function drawChar(charIndex: [number, number], row: number, col: number)
+export function drawChar(charIndex: [number, number], row: number, col: number, _fg?: string, _bg?: string)
 {
     if (!fontProgram) {
         throw Error('could not create program of font.');
