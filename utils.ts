@@ -34,6 +34,26 @@ export async function loadImage(src: string): Promise<HTMLImageElement>
     });
 }
 
+export async function getImagePixelData(src: string): Promise<ImageData>
+{
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.src = src;
+        img.crossOrigin = 'Anonymous';
+        img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            if (!ctx) reject(new Error('could not get 2d context'));
+            canvas.width = img.width;
+            canvas.height = img.height;
+            ctx!.drawImage(img, 0, 0);
+
+            const imageData = ctx!.getImageData(0, 0, img.width, img.height);
+            resolve(imageData);
+        };
+    });
+}
+
 export function pixelToNDC(x: number, y: number): [x: number, y: number]
 {
     return [(x / te_width) * 2 - 1, -((y / te_height) * 2 - 1)];

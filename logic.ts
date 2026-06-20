@@ -1,7 +1,7 @@
 import { pixelToNDC } from './utils.ts';
 import { getIndexByChar } from './keyboard.ts';
 import { te_buffer, te_cursorIndex } from './buffer.ts';
-import { drawBg, drawCursor, drawChar } from './draw.ts';
+import { drawBg, drawCursor, drawChar, drawChar2 } from './draw.ts';
 import { te_cellWidth, te_cellHeight } from "./init.ts";
 
 export function handleEnter()

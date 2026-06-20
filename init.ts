@@ -1,5 +1,5 @@
 import { DPR } from './constant.ts';
-import { loadImageBitmap } from './utils.ts';
+import { loadImageBitmap, getImagePixelData } from './utils.ts';
 
 const teId = 'toyeditor';
 export const canvas = document.getElementById(teId) as HTMLCanvasElement;
@@ -33,3 +33,17 @@ export const fontVertexShaderSource = await (await fetch('./shaders/font/vertex.
 export const fontFragmentShaderSource = await (await fetch('./shaders/font/fragment.glsl')).text();
 
 export const fontBitmap = await loadImageBitmap('font_1.png');
+export const fontImageData = await getImagePixelData('font_1.png');
+const data = fontImageData.data;
+export const cursorFontImageData = new ImageData(Uint8ClampedArray.from(data), fontImageData.width, fontImageData.height);
+for (let i = 0; i < data.length; i += 4) {
+    if (data[i] === 255 && data[i + 1] === 255 && data[i + 2] === 255 && data[i + 3] === 255) {
+        cursorFontImageData.data[i] = 0;
+        cursorFontImageData.data[i + 1] = 0;
+        cursorFontImageData.data[i + 2] = 0;
+    };
+    if (data[i] === 0 && data[i + 1] === 0 && data[i + 2] === 0 && data[i + 3] === 255) {
+        cursorFontImageData.data[i] = 206;
+        cursorFontImageData.data[i + 1] = 235;
+    };
+}
