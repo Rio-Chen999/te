@@ -2,7 +2,8 @@ import { canvas, reAssignGlobal } from "./init.ts";
 import { DPR } from './constant.ts';
 import { redraw, drawBg } from './draw.ts';
 import { getCellIndex } from './grid.ts';
-import { cursorMove, renderCursor, handleBackspace, handleValidAscii, renderBuffer, handleEnter } from './logic.ts';
+import { cursorMove, handleBackspace, handleValidAscii, handleEnter, calcBufferRange } from './logic.ts';
+import { rerender } from './logic.ts';
 
 const events = 
 {
@@ -19,13 +20,14 @@ export function initListener(ele: HTMLElement)
     });
     const observer = new ResizeObserver(handleResize);
     observer.observe(canvas);
+    setTimeout(() => {
+        canvas.focus();
+    }, 100)
 }
 
 function handleFocus(_e: FocusEvent)
 {
-    drawBg();
-    renderBuffer();
-    renderCursor();
+    rerender();
 }
 
 function handleBlur()
@@ -43,6 +45,7 @@ function handleKeyDown(e: KeyboardEvent)
 {
     const { key } = e;
     let am: [number, number] = [0, 0];
+    calcBufferRange();
     switch (key) {
         case 'Enter':
             handleEnter();

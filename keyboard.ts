@@ -7,8 +7,9 @@
 //      |z{|}              |
 //      |                  |
 //      --------------------
-export function getIndexByChar(chr: string): [number, number] | null
+export function getIndexByChar(chr?: string): [number, number] | null
 {
+    if (chr === undefined) return null;
     switch(chr) {
         case ' ':
             return [0, 6];
